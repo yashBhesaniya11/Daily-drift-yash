@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Drift – Sign Up</title>
+
+    <style>
+        /* ===== YOUR DESIGN SAME – NO CHANGE ===== */
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(to right, #f3fce9, #fff6da);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        .logo span {
+            margin-left: 8px;
+        }
+
+        .nav-links a {
+            margin: 0 12px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .nav-links .btn {
+            background: #2ecc71;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;
+        }
+
+        .card {
+            background: #fff;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .icon {
+            width: 60px;
+            height: 60px;
+            background: #2ecc71;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2ecc71;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2ecc71;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #27ae60;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #2ecc71;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">🚴 <span>Daily Drift</span></div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Login</a>
+            <a href="#" class="btn">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="container">
+        <div class="card">
+            <div class="icon">🚲</div>
+            <h2>Join Daily Drift</h2>
+            <p class="subtitle">Create your account</p>
+
+            <form id="signupForm" method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="username" id="name">
+                    <div class="error" id="nameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender" id="gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    <div class="error" id="genderError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" id="email">
+                    <div class="error" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="contact" id="phone">
+                    <div class="error" id="phoneError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" id="password">
+                    <div class="error" id="passwordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword">
+                    <div class="error" id="confirmPasswordError"></div>
+                </div>
+
+                <button type="submit">Create Account</button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="#">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- VALIDATION -->
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", function (e) {
+
+            let valid = true;
+
+            const name = name.value.trim();
+            const email = email.value.trim();
+            const phone = phone.value.trim();
+            const password = password.value;
+            const confirmPassword = confirmPassword.value;
+            const gender = gender.value;
+
+            document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+            if (name === "") {
+                nameError.textContent = "Name required";
+                valid = false;
+            }
+
+            if (gender === "") {
+                genderError.textContent = "Select gender";
+                valid = false;
+            }
+
+            if (!/^\S+@\S+\.\S+$/.test(email)) {
+                emailError.textContent = "Invalid email";
+                valid = false;
+            }
+
+            if (!/^\d{10}$/.test(phone)) {
+                phoneError.textContent = "10 digit number required";
+                valid = false;
+            }
+
+            if (password.length < 6) {
+                passwordError.textContent = "Min 6 characters";
+                valid = false;
+            }
+
+            if (password !== confirmPassword) {
+                confirmPasswordError.textContent = "Password not match";
+                valid = false;
+            }
+
+            if (!valid) e.preventDefault();
+        });
+    </script>
+
+</body>
+</html>
